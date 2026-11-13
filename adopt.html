@@ -1,0 +1,112 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adopt a Pet - StudyPet</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header>
+        <h1>StudyPet</h1>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="login.html">Log In</a>
+            <a href="signup.html">Sign Up</a>
+        </nav>
+    </header>
+
+    <main>
+        <section>
+            <h2>Adopt Your Study Buddy!</h2>
+            <p>Choose a pet to join you on your study journey.</p>
+
+            <div class="pet-options">
+                <button type="button" class="pet-card"
+                        data-pet="Cat">
+                    <span class="pet-emoji">🐱</span>
+                    <span>Cat</span>
+                </button>
+
+                <button type="button" class="pet-card"
+                        data-pet="Dog">
+                    <span class="pet-emoji">🐶</span>
+                    <span>Dog</span>
+                </button>
+
+                <button type="button" class="pet-card"
+                        data-pet="Rabbit">
+                    <span class="pet-emoji">🐰</span>
+                    <span>Rabbit</span>
+                </button>
+            </div>
+
+            <form id="adoption-form">
+                <label for="pet-name">Name Your Pet:</label>
+                <input type="text" id="pet-name"
+                       placeholder="Enter a cute name"
+                       maxlength="30" required>
+
+                <button type="submit">Adopt My Pet!</button>
+            </form>
+
+            <p id="adoption-message" role="status"></p>
+        </section>
+    </main>
+
+    <footer>
+        <p>StudyPet - Make Studying Fun!</p>
+    </footer>
+
+    <script>
+        let selectedPet = "";
+
+        const petCards = document.querySelectorAll(".pet-card");
+
+        petCards.forEach(function(card) {
+            card.addEventListener("click", function() {
+                petCards.forEach(function(otherCard) {
+                    otherCard.classList.remove("selected");
+                });
+
+                card.classList.add("selected");
+                selectedPet = card.dataset.pet;
+            });
+        });
+
+        document.getElementById("adoption-form")
+            .addEventListener("submit", function(event) {
+                event.preventDefault();
+
+                const petName = document
+                    .getElementById("pet-name").value.trim();
+
+                const message = document
+                    .getElementById("adoption-message");
+
+                if (!selectedPet) {
+                    message.textContent =
+                        "Please choose a pet first!";
+                    return;
+                }
+
+                if (!petName) {
+                    message.textContent =
+                        "Please enter a name for your pet!";
+                    return;
+                }
+
+                message.textContent =
+                    "You adopted a " + selectedPet +
+                    " named " + petName + "!";
+
+                // Temporary demo storage until database phase
+                sessionStorage.setItem("petType", selectedPet);
+                sessionStorage.setItem("petName", petName);
+            });
+    </script>
+
+</body>
+</html>

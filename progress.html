@@ -1,0 +1,115 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Progress - StudyPet</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header>
+        <h1>StudyPet</h1>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="dashboard.html">My Pet</a>
+            <a href="tasks.html">Task Manager</a>
+            <a href="timer.html">Study Timer</a>
+            <a href="feed.html">Feed Pet</a>
+            <a href="progress.html">Progress</a>
+        </nav>
+    </header>
+
+    <main>
+        <section>
+            <h2>My Study Progress</h2>
+            <p>Track your achievements and stay motivated!</p>
+
+            <div class="progress-stats">
+                <div class="progress-card">
+                    <h3>Completed Tasks</h3>
+                    <p id="completed-tasks">0</p>
+                </div>
+
+                <div class="progress-card">
+                    <h3>Study Streak</h3>
+                    <p id="study-streak">0 Days</p>
+                </div>
+
+                <div class="progress-card">
+                    <h3>Total Study Hours</h3>
+                    <p id="study-hours">0 Hours</p>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2>Weekly Productivity</h2>
+            <p>Example study activity for the week</p>
+
+            <div class="chart-container">
+                <div class="chart-bar" style="height: 40%;">
+                    <span>Mon</span>
+                </div>
+                <div class="chart-bar" style="height: 65%;">
+                    <span>Tue</span>
+                </div>
+                <div class="chart-bar" style="height: 50%;">
+                    <span>Wed</span>
+                </div>
+                <div class="chart-bar" style="height: 85%;">
+                    <span>Thu</span>
+                </div>
+                <div class="chart-bar" style="height: 70%;">
+                    <span>Fri</span>
+                </div>
+                <div class="chart-bar" style="height: 95%;">
+                    <span>Sat</span>
+                </div>
+                <div class="chart-bar" style="height: 55%;">
+                    <span>Sun</span>
+                </div>
+            </div>
+
+            <p>
+                Keep completing assignments and study sessions
+                to improve your productivity!
+            </p>
+        </section>
+
+        <section>
+            <h2>Keep Going!</h2>
+            <p>Every completed task brings your pet closer to leveling up.</p>
+            <a href="tasks.html">View My Tasks</a>
+            <a href="timer.html">Start Studying</a>
+        </section>
+    </main>
+
+    <footer>
+        <p>StudyPet - Make Studying Fun!</p>
+    </footer>
+
+    <script>
+        // Read tasks from temporary browser storage
+        const tasks = JSON.parse(
+            sessionStorage.getItem("studyPetTasks") || "[]"
+        );
+
+        const completedCount = tasks.filter(function(task) {
+            return task.completed;
+        }).length;
+
+        document.getElementById("completed-tasks")
+            .textContent = completedCount;
+
+        // Placeholder values until study sessions are tracked
+        document.getElementById("study-streak")
+            .textContent = "0 Days";
+
+        document.getElementById("study-hours")
+            .textContent = "0 Hours";
+    </script>
+
+</body>
+</html>

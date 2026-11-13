@@ -1,0 +1,109 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Pet Dashboard - StudyPet</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header>
+        <h1>StudyPet</h1>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="dashboard.html">My Pet</a>
+            <a href="tasks.html">Tasks</a>
+            <a href="timer.html">Study Timer</a>
+            <a href="feed.html">Feed Pet</a>
+            <a href="progress.html">Progress</a>
+        </nav>
+    </header>
+
+    <main>
+        <section>
+            <h2>Welcome to Your Dashboard!</h2>
+            <p>Keep studying and help your pet grow!</p>
+
+            <div class="dashboard-pet">
+                <div id="pet-emoji">🐱</div>
+                <h3 id="pet-name">Mochi</h3>
+                <p id="pet-type">Your Study Buddy</p>
+            </div>
+
+            <div class="pet-stats">
+                <div class="stat-box">
+                    <h3>Level</h3>
+                    <p id="pet-level">1</p>
+                </div>
+
+                <div class="stat-box">
+                    <h3>XP</h3>
+                    <p id="pet-xp">0 / 100</p>
+                </div>
+
+                <div class="stat-box">
+                    <h3>Coins</h3>
+                    <p id="pet-coins">0 🪙</p>
+                </div>
+
+                <div class="stat-box">
+                    <h3>Happiness</h3>
+                    <p id="pet-happiness">100%</p>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2>Upcoming Tasks</h2>
+            <p>Stay on track with your assignments!</p>
+
+            <div class="upcoming-tasks" id="upcoming-tasks">
+                <p>No upcoming tasks yet!</p>
+                <p>Add assignments in your Task Manager.</p>
+            </div>
+
+            <a href="tasks.html">Go to Task Manager</a>
+        </section>
+
+        <section>
+            <h2>Ready to Focus?</h2>
+            <p>Complete a study session to earn rewards!</p>
+            <a href="timer.html">Start Studying</a>
+        </section>
+    </main>
+
+    <footer>
+        <p>StudyPet - Make Studying Fun!</p>
+    </footer>
+
+    <script>
+        // Get the adopted pet from the current browser session
+        const petType = sessionStorage.getItem("petType");
+        const petName = sessionStorage.getItem("petName");
+
+        const petEmojis = {
+            Cat: "🐱",
+            Dog: "🐶",
+            Rabbit: "🐰"
+        };
+
+        if (petType && petName) {
+            document.getElementById("pet-emoji").textContent =
+                petEmojis[petType] || "🐱";
+
+            document.getElementById("pet-name").textContent =
+                petName;
+
+            document.getElementById("pet-type").textContent =
+                petType;
+        }
+
+        // Example stats until the database is implemented
+        // Task Manager and Study Timer will be connected later
+    </script>
+
+</body>
+</html>

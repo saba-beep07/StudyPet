@@ -1,0 +1,181 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Manager - StudyPet</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header>
+        <h1>StudyPet</h1>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="dashboard.html">My Pet</a>
+            <a href="tasks.html">Task Manager</a>
+            <a href="timer.html">Study Timer</a>
+            <a href="feed.html">Feed Pet</a>
+            <a href="progress.html">Progress</a>
+        </nav>
+    </header>
+
+    <main>
+        <section>
+            <h2>My Tasks</h2>
+            <p>Stay organized and earn rewards!</p>
+
+            <form id="task-form">
+                <label for="task-title">Task Name:</label>
+                <input type="text" id="task-title"
+                       placeholder="Example: Math Homework" required>
+
+                <label for="task-type">Task Type:</label>
+                <select id="task-type">
+                    <option value="Homework">Homework</option>
+                    <option value="Exam">Exam</option>
+                    <option value="Project">Project</option>
+                </select>
+
+                <label for="task-date">Due Date:</label>
+                <input type="date" id="task-date" required>
+
+                <button type="submit">+ Add Task</button>
+            </form>
+        </section>
+
+        <section>
+            <h2>Upcoming Assignments</h2>
+
+            <div class="task-list" id="task-list">
+                <p id="empty-message">
+                    No tasks yet. Add your first assignment!
+                </p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>StudyPet - Make Studying Fun!</p>
+    </footer>
+
+    <script>
+        const taskForm = document.getElementById("task-form");
+        const taskList = document.getElementById("task-list");
+
+        // Temporarily store tasks in this browser session
+        let tasks = JSON.parse(
+            sessionStorage.getItem("studyPetTasks") || "[]"
+        );
+
+        function saveTasks() {
+            sessionStorage.setItem(
+                "studyPetTasks", JSON.stringify(tasks)
+            );
+        }
+
+        function displayTasks() {
+            taskList.innerHTML = "";
+
+            if (tasks.length === 0) {
+                const message = document.createElement("p");
+                message.textContent =
+                    "No tasks yet. Add your first assignment!";
+                taskList.appendChild(message);
+                return;
+            }
+
+            tasks.sort((a, b) =>
+                a.date.localeCompare(b.date)
+            );
+
+            tasks.forEach(function(task, index) {
+                const taskCard = document.createElement("div");
+                taskCard.className = "task-item";
+
+                const details = document.createElement("p");
+                details.textContent =
+                    task.title + " | " + task.type +
+                    " | Due: " + task.date;
+
+                if (task.completed) {
+                    details.style.textDecoration = "line-through";
+                }
+
+                const completeButton =
+                    document.createElement("button");
+                completeButton.textContent = task.completed
+                    ? "Completed" : "Complete";
+                completeButton.disabled = task.completed;
+
+                completeButton.addEventListener("click", function() {
+                    task.completed = true;
+                    saveTasks();
+                    displayTasks();
+                });
+
+                const editButton =
+                    document.createElement("button");
+                editButton.textContent = "Edit";
+
+                editButton.addEventListener("click", function() {
+                    const newTitle = prompt(
+                        "Edit task name:", task.title
+                    );
+
+                    if (newTitle && newTitle.trim()) {
+                        task.title = newTitle.trim();
+                        saveTasks();
+                        displayTasks();
+                    }
+                });
+
+                const deleteButton =
+                    document.createElement("button");
+                deleteButton.textContent = "Delete";
+
+                deleteButton.addEventListener("click", function() {
+                    tasks.splice(index, 1);
+                    saveTasks();
+                    displayTasks();
+                });
+
+                taskCard.appendChild(details);
+                taskCard.appendChild(completeButton);
+                taskCard.appendChild(editButton);
+                taskCard.appendChild(deleteButton);
+
+                taskList.appendChild(taskCard);
+            });
+        }
+
+        taskForm.addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            const title = document
+                .getElementById("task-title").value.trim();
+            const type = document
+                .getElementById("task-type").value;
+            const date = document
+                .getElementById("task-date").value;
+
+            if (!title || !date) return;
+
+            tasks.push({
+                title: title,
+                type: type,
+                date: date,
+                completed: false
+            });
+
+            saveTasks();
+            displayTasks();
+            taskForm.reset();
+        });
+
+        displayTasks();
+    </script>
+
+</body>
+</html>

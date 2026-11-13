@@ -1,0 +1,112 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study Timer - StudyPet</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header>
+        <h1>StudyPet</h1>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="dashboard.html">My Pet</a>
+            <a href="tasks.html">Task Manager</a>
+            <a href="timer.html">Study Timer</a>
+            <a href="feed.html">Feed Pet</a>
+            <a href="progress.html">Progress</a>
+        </nav>
+    </header>
+
+    <main>
+        <section>
+            <h2>Study Timer</h2>
+            <p>Stay focused and earn rewards for studying!</p>
+
+            <div class="timer-container">
+                <h3>Focus Session</h3>
+
+                <div id="timer-display">25:00</div>
+
+                <p>Minutes and seconds remaining</p>
+
+                <div class="timer-buttons">
+                    <button id="start-btn">Start</button>
+                    <button id="pause-btn">Pause</button>
+                    <button id="reset-btn">Reset</button>
+                </div>
+
+                <p id="timer-message">
+                    Finish your study session to earn XP and coins!
+                </p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>StudyPet - Make Studying Fun!</p>
+    </footer>
+
+    <script>
+        const startingTime = 25 * 60;
+        let timeLeft = startingTime;
+        let timerInterval = null;
+
+        const display = document.getElementById("timer-display");
+        const message = document.getElementById("timer-message");
+
+        function updateDisplay() {
+            const minutes = Math.floor(timeLeft / 60);
+            const seconds = timeLeft % 60;
+
+            display.textContent =
+                String(minutes).padStart(2, "0") + ":" +
+                String(seconds).padStart(2, "0");
+        }
+
+        document.getElementById("start-btn")
+            .addEventListener("click", function() {
+                if (timerInterval !== null || timeLeft === 0) {
+                    return;
+                }
+
+                message.textContent = "Keep focusing! You got this!";
+
+                timerInterval = setInterval(function() {
+                    timeLeft--;
+                    updateDisplay();
+
+                    if (timeLeft <= 0) {
+                        clearInterval(timerInterval);
+                        timerInterval = null;
+                        message.textContent =
+                            "Great job! Study session completed!";
+                    }
+                }, 1000);
+            });
+
+        document.getElementById("pause-btn")
+            .addEventListener("click", function() {
+                clearInterval(timerInterval);
+                timerInterval = null;
+                message.textContent = "Timer paused.";
+            });
+
+        document.getElementById("reset-btn")
+            .addEventListener("click", function() {
+                clearInterval(timerInterval);
+                timerInterval = null;
+                timeLeft = startingTime;
+                updateDisplay();
+                message.textContent =
+                    "Finish your study session to earn XP and coins!";
+            });
+
+        updateDisplay();
+    </script>
+
+</body>
+</html>

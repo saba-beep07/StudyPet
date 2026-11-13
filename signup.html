@@ -1,0 +1,67 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - StudyPet</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header>
+        <h1>StudyPet</h1>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="login.html">Log In</a>
+            <a href="signup.html">Sign Up</a>
+        </nav>
+    </header>
+
+    <main>
+        <section>
+            <h2>Create Your Account</h2>
+            <p>Join StudyPet and meet your new study buddy!</p>
+
+            <form id="signup-form">
+                <p>
+                    <label for="name">Full Name:</label>
+                    <input type="text" id="name" name="name" required>
+                </p>
+
+                <p>
+                    <label for="email">Email:</label>
+                    <input type="email" id="email" name="email" required>
+                </p>
+
+                <p>
+                    <label for="password">Password:</label>
+                    <input type="password" id="password"
+                           name="password" minlength="8" required>
+                </p>
+
+                <button type="submit">Sign Up</button>
+            </form>
+
+            <p>
+                Already have an account?
+                <a href="login.html">Log In</a>
+            </p>
+        </section>
+    </main>
+
+    <footer>
+        <p>StudyPet - Make Studying Fun!</p>
+    </footer>
+
+    <script>
+        document.getElementById("signup-form")
+            .addEventListener("submit", function(event) {
+                event.preventDefault();
+                alert("Account creation will be available soon!");
+            });
+    </script>
+
+</body>
+</html>
