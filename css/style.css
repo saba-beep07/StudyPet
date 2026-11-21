@@ -1,649 +1,240 @@
-
-/* StudyPet Website Styling */
-
-/* General Page Styling */
-* {
-    box-sizing: border-box;
-}
-
-body {
-    margin: 0;
-    font-family: Arial, sans-serif;
-    background-color: #f8f5ff;
-    color: #333;
-    line-height: 1.6;
-}
-
-/* Header and Navigation */
-header {
-    background-color: #b8a4e3;
-    padding: 20px;
-    text-align: center;
-}
-
-header h1 {
-    color: white;
-    font-size: 36px;
-    margin: 0 0 10px;
-}
-
-nav a {
-    color: white;
-    text-decoration: none;
-    font-weight: bold;
-    margin: 0 15px;
-}
-
-nav a:hover {
-    color: #e4ffed;
-}
-
-/* Main Content */
-main {
-    max-width: 1100px;
-    margin: 0 auto;
-    padding: 40px 20px;
-}
-
-section {
-    background-color: white;
-    padding: 40px;
-    margin-bottom: 30px;
-    border-radius: 20px;
-    text-align: center;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
-}
-
-section h2 {
-    color: #8065b5;
-    font-size: 28px;
-}
-
-section h3 {
-    color: #8065b5;
-}
-
-section p {
-    font-size: 17px;
-}
-
-/* Buttons */
-section a {
-    display: inline-block;
-    background-color: #a5d6b5;
-    color: #234c35;
-    padding: 12px 25px;
-    margin: 10px;
-    border-radius: 25px;
-    text-decoration: none;
-    font-weight: bold;
-    transition: background-color 0.2s;
-}
-
-section a:hover {
-    background-color: #86c69c;
-}
-
-/* Footer */
-footer {
-    background-color: #b8a4e3;
-    color: white;
-    padding: 15px;
-    text-align: center;
-}
-
-/* Mobile Friendly */
-@media (max-width: 600px) {
-    header h1 {
-        font-size: 28px;
-    }
-
-    nav a {
-        display: inline-block;
-        margin: 5px 8px;
-    }
-
-    section {
-        padding: 25px 15px;
-    }
-}
-
-/* Sign Up and Log In Forms */
-
-form {
-    max-width: 400px;
-    margin: 20px auto;
-    text-align: left;
-}
-
-form label {
-    display: block;
-    font-weight: bold;
-    margin-bottom: 8px;
-    color: #8065b5;
-}
-
-form input {
+/* StudyPet — Dark Crimson Tech | replacement stylesheet
+   Keep a backup of your original css/style.css before replacing it.
+   No external dependencies. Existing HTML IDs/classes remain supported. */
+:root{color-scheme:dark;--bg:#09090d;--panel:#141419;--panel-raised:#1b1b23;--line:#33313b;--text:#f5f5f7;--muted:#a5a3ad;--accent:#e11d48;--accent-light:#fb7185;--accent-glow:rgba(225,29,72,.23);--green:#34d399;--amber:#fbbf24;--purple:#c4b5fd}
+*{box-sizing:border-box}
+html{background:var(--bg);scroll-behavior:smooth}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;line-height:1.6;color:var(--text);background:radial-gradient(ellipse at 80% 8%,rgba(113,14,46,.19),transparent 38%),radial-gradient(ellipse at 10% 75%,rgba(88,14,36,.10),transparent 45%),var(--bg)}
+/* Atmospheric grid: static and lightweight. Animated connected network requires JS. */
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background-image:linear-gradient(rgba(225,29,72,.028) 1px,transparent 1px),linear-gradient(90deg,rgba(225,29,72,.028) 1px,transparent 1px);background-size:48px 48px;mask-image:linear-gradient(to bottom,black,transparent 90%)}
+header,main,footer{position:relative;z-index:1}
+header{padding:18px 22px;background:rgba(12,12,17,.93);border-bottom:1px solid #3b202a;text-align:center;box-shadow:0 10px 30px #0004;backdrop-filter:blur(14px)}
+header h1{font-size:clamp(27px,4vw,38px);letter-spacing:-1.3px;line-height:1.2;margin:0 0 13px;color:var(--text)}
+header h1::first-letter{color:var(--accent-light)}
+nav{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 12px}
+nav a{color:#c9c7d0;text-decoration:none;font-weight:600;font-size:14px;padding:8px 13px;border-radius:9px;transition:color .2s,background .2s,transform .2s}
+nav a:hover,nav a:focus-visible{color:#fff;background:#e11d4824;transform:translateY(-1px)}
+main{width:100%;max-width:1120px;margin:0 auto;padding:42px 20px 60px;flex:1}
+main>section,main section{padding:clamp(22px,4vw,38px);margin-bottom:26px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(140deg,rgba(27,27,35,.94),rgba(16,16,22,.94));box-shadow:0 12px 40px #0003;text-align:center}
+section h2{color:var(--text);font-size:clamp(22px,3vw,30px);line-height:1.25;letter-spacing:-.6px;margin:0 0 12px}
+section h3,h3{color:var(--text)}
+section p,p{color:var(--muted)}
+section p{font-size:16px}
+a{color:#fda4af}
+a:hover{color:#fff}
+section a:not(nav a){display:inline-block;margin:10px 6px;padding:11px 21px;text-decoration:none;border:1px solid #9f1736;background:linear-gradient(135deg,#e11d48,#a91138);color:white;border-radius:9px;font-weight:650;transition:transform .2s,box-shadow .2s}
+section a:hover{transform:translateY(-2px);box-shadow:0 8px 22px var(--accent-glow)}
+footer{padding:20px;text-align:center;background:#0d0c12;border-top:1px solid var(--line);color:var(--muted)}
+footer p{margin:0;font-size:14px}
+/* Forms */
+form{max-width:440px;margin:24px auto;text-align:left}
+form label{display:block;color:#e3dfe5;font-size:14px;font-weight:650;margin:14px 0 7px}
+input,textarea,select,form input,form select,form textarea{width:100%;max-width:100%;padding:12px 14px;border:1px solid #45404e;border-radius:9px;background:#0e0e15;color:var(--text);font:inherit;outline:none;transition:border-color .2s,box-shadow .2s}
+input::placeholder,textarea::placeholder{color:#827d8b}
+input:focus,textarea:focus,select:focus{border-color:var(--accent-light);box-shadow:0 0 0 3px rgba(225,29,72,.16)}
+input[type="checkbox"],input[type="radio"]{width:auto;accent-color:var(--accent)}
+button,input[type="submit"],form button{display:inline-block;max-width:100%;padding:12px 20px;background:linear-gradient(135deg,#e11d48,#ac143a);color:#fff;border:1px solid #e11d48;border-radius:9px;font:inherit;font-weight:700;cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s}
+button:hover:not(:disabled),input[type="submit"]:hover{transform:translateY(-2px);box-shadow:0 7px 22px var(--accent-glow)}
+button:disabled{opacity:.5;cursor:not-allowed;transform:none}
+form button{width:100%;margin-top:17px}
+/* Signup / login */
+body:has(#signup-form) main section,body:has(#login-form) main section{max-width:600px;margin:20px auto 38px;border-color:#5c2738;background:linear-gradient(145deg,#20161f,#141319)}
+#signup-form,#login-form{max-width:420px}
+#signup-form input,#login-form input{background:#100f17;border-color:#51404d;color:var(--text)}
+#signup-form label,#login-form label{color:#f1dce3}
+#signup-form button,#login-form button{background:linear-gradient(135deg,#e11d48,#a91138);color:#fff;border-radius:9px}
+/* Adoption */
+.pet-options,.food-options{display:flex;justify-content:center;flex-wrap:wrap;gap:18px;margin:26px 0}
+.pet-card,.food-card{background:var(--panel-raised);border:1px solid #4b3540;border-radius:15px;padding:22px;color:var(--text);text-align:center;transition:transform .2s,border-color .2s,box-shadow .2s}
+.pet-card{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;width:170px;min-height:180px;cursor:pointer;font-size:17px;font-weight:700}
+.pet-card:hover,.food-card:hover{transform:translateY(-3px);border-color:#a53c59}
+.pet-card.selected{background:#2a1823;border-color:var(--accent);box-shadow:0 0 0 2px #e11d482b,0 8px 24px #0004}
+.pet-emoji{font-size:62px;line-height:1.3}
+#adoption-message,#feed-message{color:#fda4af;font-size:17px;font-weight:650}
+/* Dashboard and pet */
+.dashboard-pet,.feed-pet-display{max-width:400px;margin:24px auto;padding:26px;background:radial-gradient(circle at 50% 35%,#451c31 0%,#201721 48%,#14141b 100%);border:1px solid #623045;border-radius:18px;text-align:center;box-shadow:inset 0 0 45px #e11d480a,0 12px 30px #0004}
+#pet-emoji,#feed-pet-emoji{font-size:90px;line-height:1.5}
+.dashboard-pet h3,.feed-pet-display h3{color:#fff;font-size:25px;margin:10px 0}
+.dashboard-pet p,.feed-pet-display p{color:#bdb4be;margin:5px 0}
+.pet-display{position:relative;width:240px;height:260px;display:flex;align-items:center;justify-content:center;margin:12px auto}
+#pet-image{position:relative;z-index:2;width:220px;height:220px;object-fit:contain;filter:drop-shadow(0 0 20px #e11d4855);animation:petFloat 3.5s ease-in-out infinite}
+.pet-glow{position:absolute;z-index:1;width:175px;height:60px;bottom:12px;border-radius:50%;background:var(--accent);filter:blur(35px);opacity:.3}
+@keyframes petFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-11px)}}
+.pet-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:26px}
+.stat-box,.progress-card{padding:22px 14px;background:#1c1b24;border:1px solid #39323c;border-radius:13px;text-align:center}
+.stat-box h3,.progress-card h3{margin:0 0 10px;font-size:15px;color:#d4a6b5}
+.stat-box p,.progress-card p{font-size:25px;font-weight:750;color:var(--text);margin:0;font-variant-numeric:tabular-nums}
+.upcoming-tasks{max-width:650px;margin:20px auto;padding:20px;border:1px solid var(--line);border-radius:13px;background:#17171e}
+.upcoming-tasks p{margin:8px 0}
+/* Task manager */
+#task-form{display:flex;flex-direction:column;gap:6px;max-width:490px;margin:24px auto}
+#task-form label{margin:11px 0 2px;color:#eee3e9}
+#task-form input,#task-form select{background:#101017;border:1px solid #49404c;border-radius:9px;color:#f7f4f7;font-size:15px}
+#task-type{margin-bottom:0}
+.task-list{display:grid;gap:15px;max-width:850px;margin:24px auto}
+.task-item{display:flex;align-items:center;flex-wrap:wrap;gap:10px;padding:22px;text-align:left;background:#1a1921;border:1px solid #42303c;border-left:4px solid var(--accent);border-radius:13px;box-shadow:0 5px 18px #0003;transition:transform .2s,border-color .2s,box-shadow .2s}
+.task-item:hover{transform:translateY(-2px);border-color:#805062;box-shadow:0 10px 25px #0005}
+.task-details{flex:1 1 100%;min-width:0}
+.task-details h3{margin:0 0 8px;font-size:19px;color:var(--text);overflow-wrap:anywhere}
+.task-info,.task-item p{color:#b5acb7;font-size:14px;margin:0 0 12px;overflow-wrap:anywhere}
+.task-item.priority-high{background:#281923;border-left-color:#fb7185}
+.task-item.priority-medium{background:#211b28;border-left-color:#c4b5fd}
+.task-item.priority-low{background:#182521;border-left-color:#34d399}
+.priority-badge{display:inline-block;padding:5px 11px;border-radius:6px;font-size:12px;font-weight:700}
+.priority-badge.priority-high{background:#fb718522;color:#fda4af}
+.priority-badge.priority-medium{background:#a78bfa20;color:#d8caff}
+.priority-badge.priority-low{background:#34d39920;color:#86efac}
+.task-item button{width:auto;margin:0;padding:9px 16px;border-radius:8px;font-size:14px}
+.task-item button:nth-of-type(1){background:#17382e;border-color:#2b6b54;color:#8df2c4}
+.task-item button:nth-of-type(2){background:#31233d;border-color:#65467b;color:#e1c8ff}
+.task-item button:nth-of-type(3){background:#431b2a;border-color:#83364b;color:#ffb1c1}
+.task-item.task-completed{opacity:.57}
+.task-item.task-completed .task-details h3{text-decoration:line-through}
+/* Task completion progress */
+main section.study-progress-card{max-width:850px;margin:26px auto;padding:30px;background:linear-gradient(130deg,#211720,#17161e);border:1px solid #633044;border-radius:16px;text-align:center;box-shadow:0 12px 35px #0004}
+.study-progress-card h2{color:#fff;margin:0 0 18px}
+.study-progress-info{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px;color:#e3c7d0;font-weight:700}
+.study-progress-info p{margin:0;color:#e3c7d0}
+#progress-percent{font-size:23px;font-weight:800;color:#fb7185}
+.study-progress-track{width:100%;height:15px;border-radius:99px;background:#3b2935;overflow:hidden}
+.study-progress-fill{width:0;height:100%;border-radius:99px;background:linear-gradient(90deg,#9f1239,#e11d48,#fb7185);box-shadow:0 0 14px #e11d4880;transition:width .5s ease}
+#progress-message{color:#f9a8b8;font-weight:650;margin:17px 0 0}
+/* Timer */
+.timer-container{max-width:560px;margin:26px auto;padding:34px 22px;background:#18171f;border:1px solid #513041;border-radius:18px;text-align:center}
+.timer-container h3{color:#f4e8ec;margin-top:0;font-size:23px}
+#timer-display{display:flex;align-items:center;justify-content:center;width:240px;height:240px;margin:28px auto;border:10px solid #b81c46;border-radius:50%;background:radial-gradient(circle,#2b1925,#111017);box-shadow:0 0 0 8px #e11d4813,0 0 35px #e11d4820;color:#fff;font-size:54px;font-weight:800;font-variant-numeric:tabular-nums}
+.timer-buttons{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:24px}
+.timer-buttons button{width:auto;padding:12px 22px;border-radius:9px}
+#start-btn{background:#a51439;border-color:#d52c54;color:#fff}
+#pause-btn{background:#4b351e;border-color:#8c622f;color:#ffe0a3}
+#reset-btn{background:#3c2934;border-color:#725063;color:#ffb4c4}
+#timer-message{color:#fda4af;font-weight:700;margin-top:22px}
+/* Feed */
+.food-card{width:220px}
+.food-emoji{font-size:52px}
+.food-card h3{color:#fff;font-size:21px;margin:8px 0}
+.food-card p{font-size:14px;margin:8px 0}
+.food-card button{margin-top:12px;width:auto}
+/* Progress charts */
+.progress-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:26px}
+.chart-container{display:flex;justify-content:space-around;align-items:flex-end;gap:14px;height:300px;max-width:760px;margin:40px auto 50px;padding:20px 14px 0;border-bottom:2px solid #51424c}
+.chart-bar{position:relative;flex:1;max-width:65px;min-height:5px;border-radius:8px 8px 0 0;background:linear-gradient(180deg,#fb7185,#be123c);transition:filter .2s}
+.chart-bar:hover{filter:brightness(1.2)}
+.chart-bar span{position:absolute;bottom:-30px;left:50%;transform:translateX(-50%);font-size:13px;font-weight:650;color:#bdb5c0}
+/* Existing confetti + new geometric particles */
+.study-confetti,.tech-particle{position:fixed;top:-50px;z-index:99999;pointer-events:none;animation:techParticleFall 3s linear forwards}
+.tech-particle{top:-20px;width:9px;height:9px;box-shadow:0 0 12px currentColor}
+.tech-particle.circle{border-radius:50%}.tech-particle.square{border-radius:2px}.tech-particle.diamond{border-radius:1px;rotate:45deg}
+@keyframes techParticleFall{0%{transform:translateY(0) rotate(0deg);opacity:1}100%{transform:translateY(110vh) rotate(540deg);opacity:0}}
+@keyframes studyConfettiFall{0%{transform:translateY(0) rotate(0deg);opacity:1}100%{transform:translateY(110vh) rotate(720deg);opacity:0}}
+/* Responsive */
+@media(max-width:750px){.pet-stats{grid-template-columns:repeat(2,minmax(0,1fr))}main{padding:26px 14px 45px}header{padding:16px 10px}nav{gap:4px}nav a{font-size:13px;padding:7px 9px}}
+@media(max-width:600px){main section{padding:22px 16px}.progress-stats{grid-template-columns:1fr}.chart-container{gap:8px;padding-left:5px;padding-right:5px}.chart-bar span{font-size:11px}.task-item{padding:17px}.task-item button{padding:9px 12px}#timer-display{width:190px;height:190px;font-size:42px}.timer-container{padding:25px 15px}.food-card{width:100%;max-width:320px}.pet-card{width:145px;min-height:160px}#pet-emoji,#feed-pet-emoji{font-size:65px}.study-progress-info{flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+.xp-progress-track {
     width: 100%;
-    padding: 12px;
-    border: 2px solid #ddd;
-    border-radius: 10px;
-    font-size: 16px;
-}
-
-form input:focus {
-    border-color: #b8a4e3;
-    outline: none;
-}
-
-form button {
-    width: 100%;
-    background-color: #a5d6b5;
-    color: #234c35;
-    padding: 14px;
-    border: none;
-    border-radius: 25px;
-    font-size: 16px;
-    font-weight: bold;
-    cursor: pointer;
-    margin-top: 15px;
-}
-
-form button:hover {
-    background-color: #86c69c;
-}
-
-/* Adopt a Pet Page */
-
-.pet-options {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 25px;
-    margin: 30px 0;
-}
-
-.pet-card {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-
-    background-color: #f3edff;
-    border: 3px solid transparent;
+    height: 10px;
+    margin-top: 12px;
+    background: #39202b;
     border-radius: 20px;
-
-    width: 160px;
-    height: 180px;
-    padding: 20px;
-
-    cursor: pointer;
-    font-size: 18px;
-    font-weight: bold;
-    color: #8065b5;
-
-    transition: all 0.2s ease;
+    overflow: hidden;
 }
 
-.pet-emoji {
-    font-size: 65px;
-}
-
-.pet-card:hover {
-    background-color: #e8ddff;
-    transform: translateY(-5px);
-}
-
-.pet-card.selected {
-    border-color: #8065b5;
-    background-color: #e4d7ff;
-    box-shadow: 0 4px 12px rgba(128, 101, 181, 0.2);
-}
-
-#adoption-message {
-    color: #8065b5;
-    font-weight: bold;
-    font-size: 18px;
-}
-
-/* My Pet Dashboard Styling */
-
-/* Pet display */
-.dashboard-pet {
-    background-color: #f3edff;
+#xp-progress-fill {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, #be123c, #fb7185);
     border-radius: 20px;
-    padding: 25px;
-    max-width: 350px;
-    margin: 20px auto;
-    text-align: center;
+    transition: width 0.5s ease;
 }
 
-#pet-emoji {
-    font-size: 90px;
-    line-height: 1.5;
-}
 
-.dashboard-pet h3 {
-    font-size: 26px;
-    margin: 10px 0;
-    color: #8065b5;
-}
+/* Feed Pet character display */
 
-.dashboard-pet p {
-    color: #666;
-    margin: 5px 0;
-}
-
-/* Pet statistics */
-.pet-stats {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 15px;
-    margin-top: 25px;
-}
-
-.stat-box {
-    background-color: #f3edff;
-    padding: 20px;
-    border-radius: 15px;
-    text-align: center;
-}
-
-.stat-box h3 {
-    color: #8065b5;
-    margin-top: 0;
-    font-size: 18px;
-}
-
-.stat-box p {
-    font-size: 22px;
-    font-weight: bold;
-    margin-bottom: 0;
-}
-
-/* Upcoming assignments */
-.upcoming-tasks {
-    background-color: #f3edff;
-    border-radius: 15px;
-    padding: 20px;
-    margin: 20px auto;
-    max-width: 600px;
-}
-
-.upcoming-tasks p {
-    margin: 10px 0;
-}
-
-/* Mobile-friendly dashboard */
-@media (max-width: 700px) {
-    .pet-stats {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    #pet-emoji {
-        font-size: 65px;
-    }
-}
-
-/* Task Manager Styling */
-
-/* Task type dropdown */
-#task-type {
-    width: 100%;
-    padding: 12px;
-    border: 2px solid #ddd;
-    border-radius: 10px;
-    font-size: 16px;
-    background-color: white;
-    margin-bottom: 15px;
-}
-
-#task-type:focus {
-    border-color: #b8a4e3;
-    outline: none;
-}
-
-/* Task form spacing */
-#task-form label {
-    margin-top: 15px;
-}
-
-#task-form input {
-    margin-bottom: 10px;
-}
-
-/* Task list container */
-.task-list {
-    max-width: 800px;
-    margin: 20px auto;
-}
-
-/* Individual task cards */
-.task-item {
-    background-color: #f3edff;
-    border-radius: 15px;
-    padding: 20px;
-    margin-bottom: 15px;
-    text-align: left;
-    border-left: 5px solid #b8a4e3;
-}
-
-.task-item p {
-    font-size: 16px;
-    margin: 0 0 15px;
-    overflow-wrap: anywhere;
-}
-
-/* Task action buttons */
-.task-item button {
-    background-color: #a5d6b5;
-    color: #234c35;
-    border: none;
-    border-radius: 10px;
-    padding: 10px 15px;
-    margin: 5px 8px 5px 0;
-    font-size: 14px;
-    font-weight: bold;
-    cursor: pointer;
-}
-
-.task-item button:hover:not(:disabled) {
-    background-color: #86c69c;
-}
-
-.task-item button:disabled {
-    background-color: #ddd;
-    color: #666;
-    cursor: not-allowed;
-}
-
-/* Delete button */
-.task-item button:last-child {
-    background-color: #f4b6b6;
-    color: #722626;
-}
-
-.task-item button:last-child:hover {
-    background-color: #ee9999;
-}
-
-/* Mobile layout */
-@media (max-width: 600px) {
-    .task-item {
-        padding: 15px;
-    }
-
-    .task-item button {
-        padding: 10px;
-        margin-right: 5px;
-    }
-}
-
-/* Study Timer Styling */
-
-.timer-container {
-    background-color: #f3edff;
-    max-width: 550px;
-    margin: 30px auto;
-    padding: 40px 25px;
-    border-radius: 25px;
-    text-align: center;
-}
-
-.timer-container h3 {
-    color: #8065b5;
-    font-size: 24px;
-    margin-top: 0;
-}
-
-/* Countdown display */
-#timer-display {
-    font-size: 80px;
-    font-weight: bold;
-    color: #8065b5;
-    margin: 25px 0;
-    font-variant-numeric: tabular-nums;
-}
-
-/* Timer buttons */
-.timer-buttons {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 12px;
-    margin-top: 25px;
-}
-
-.timer-buttons button {
-    background-color: #a5d6b5;
-    color: #234c35;
-    border: none;
-    border-radius: 25px;
-    padding: 12px 28px;
-    font-size: 16px;
-    font-weight: bold;
-    cursor: pointer;
-}
-
-.timer-buttons button:hover {
-    background-color: #86c69c;
-}
-
-/* Pause button */
-#pause-btn {
-    background-color: #ffe0a3;
-    color: #755000;
-}
-
-#pause-btn:hover {
-    background-color: #ffd080;
-}
-
-/* Reset button */
-#reset-btn {
-    background-color: #f4b6b6;
-    color: #722626;
-}
-
-#reset-btn:hover {
-    background-color: #ee9999;
-}
-
-/* Completion message */
-#timer-message {
-    margin-top: 25px;
-    color: #8065b5;
-    font-weight: bold;
-}
-
-/* Mobile-friendly timer */
-@media (max-width: 600px) {
-    #timer-display {
-        font-size: 55px;
-    }
-
-    .timer-container {
-        padding: 25px 15px;
-    }
-}
-
-/* Feed Pet Page Styling */
-
-/* Pet display */
-.feed-pet-display {
-    background-color: #f3edff;
-    max-width: 400px;
-    margin: 25px auto;
-    padding: 30px;
-    border-radius: 20px;
-    text-align: center;
-}
-
-#feed-pet-emoji {
-    font-size: 90px;
-}
-
-.feed-pet-display h3 {
-    font-size: 26px;
-    color: #8065b5;
-    margin: 10px 0;
-}
-
-.feed-pet-display p {
-    font-size: 18px;
-    font-weight: bold;
-}
-
-/* Food selection cards */
-.food-options {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 20px;
-    margin: 30px 0;
-}
-
-.food-card {
-    background-color: #f3edff;
-    border-radius: 20px;
-    padding: 25px;
-    width: 220px;
-    text-align: center;
-    border: 2px solid #e4d7ff;
-}
-
-.food-emoji {
-    font-size: 55px;
-}
-
-.food-card h3 {
-    color: #8065b5;
-    font-size: 22px;
-    margin: 10px 0;
-}
-
-.food-card p {
-    font-size: 15px;
-    margin: 8px 0;
-}
-
-/* Feed buttons */
-.food-card button {
-    background-color: #a5d6b5;
-    color: #234c35;
-    border: none;
-    border-radius: 25px;
-    padding: 12px 20px;
-    margin-top: 15px;
-    font-size: 15px;
-    font-weight: bold;
-    cursor: pointer;
-}
-
-.food-card button:hover {
-    background-color: #86c69c;
-}
-
-/* Feeding feedback */
-#feed-message {
-    color: #8065b5;
-    font-size: 18px;
-    font-weight: bold;
-    margin-top: 20px;
-}
-
-/* Mobile-friendly layout */
-@media (max-width: 600px) {
-    .food-card {
-        width: 100%;
-        max-width: 300px;
-    }
-
-    #feed-pet-emoji {
-        font-size: 65px;
-    }
-}
-
-/* Progress Page Styling */
-
-/* Progress statistics */
-.progress-stats {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
-    margin-top: 30px;
-}
-
-.progress-card {
-    background-color: #f3edff;
-    padding: 25px 15px;
-    border-radius: 20px;
-    text-align: center;
-}
-
-.progress-card h3 {
-    color: #8065b5;
-    font-size: 18px;
-    margin-top: 0;
-}
-
-.progress-card p {
-    font-size: 28px;
-    font-weight: bold;
-    color: #333;
-    margin-bottom: 0;
-}
-
-/* Weekly productivity chart */
-.chart-container {
-    display: flex;
-    justify-content: space-around;
-    align-items: flex-end;
-    gap: 15px;
-    height: 300px;
-    max-width: 750px;
-    margin: 40px auto 50px;
-    padding: 20px 15px 0;
-    border-bottom: 2px solid #ccc;
-}
-
-.chart-bar {
+#feed-pet-image {
     position: relative;
-    flex: 1;
-    max-width: 65px;
-    background-color: #b8a4e3;
-    border-radius: 10px 10px 0 0;
-    min-height: 5px;
+    z-index: 2;
+    width: 220px;
+    height: 220px;
+    object-fit: contain;
+    animation: petFloat 3s ease-in-out infinite;
+    filter: drop-shadow(0 0 18px #e11d4855);
 }
 
-.chart-bar:hover {
-    background-color: #8065b5;
+.feed-pet-display {
+    background: linear-gradient(135deg, #18181b, #25151e);
+    border: 1px solid #542638;
+    border-radius: 20px;
+    padding: 25px;
+    text-align: center;
 }
 
-.chart-bar span {
+@media (prefers-reduced-motion: reduce) {
+    #feed-pet-image {
+        animation: none;
+    }
+}
+
+/* Mochi feeding animation */
+
+.feed-pet-display {
+    position: relative;
+    overflow: hidden;
+}
+
+#feed-pet-image.pet-fed {
+    animation: petHappyBounce 0.7s ease-in-out;
+    filter: drop-shadow(0 0 25px #e11d48);
+}
+
+@keyframes petHappyBounce {
+    0%, 100% {
+        transform: translateY(0) scale(1);
+    }
+
+    30% {
+        transform: translateY(-30px) scale(1.12);
+    }
+
+    60% {
+        transform: translateY(0) scale(0.95);
+    }
+
+    80% {
+        transform: translateY(-12px) scale(1.05);
+    }
+}
+
+/* Crimson celebration particles */
+
+.feed-particle {
     position: absolute;
-    bottom: -30px;
-    left: 50%;
-    transform: translateX(-50%);
-    font-size: 14px;
-    font-weight: bold;
-    color: #666;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 10;
+    animation: feedParticleBurst 1.1s ease-out forwards;
 }
 
-/* Mobile-friendly progress page */
-@media (max-width: 600px) {
-    .progress-stats {
-        grid-template-columns: 1fr;
+@keyframes feedParticleBurst {
+    from {
+        transform: translate(0, 0) scale(1);
+        opacity: 1;
     }
 
-    .chart-container {
-        gap: 8px;
-        padding-left: 5px;
-        padding-right: 5px;
+    to {
+        transform: translate(
+            var(--move-x),
+            var(--move-y)
+        ) scale(0);
+        opacity: 0;
     }
+}
 
-    .chart-bar span {
-        font-size: 11px;
+@media (prefers-reduced-motion: reduce) {
+    #feed-pet-image.pet-fed,
+    .feed-particle {
+        animation: none;
     }
 }

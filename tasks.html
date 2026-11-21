@@ -31,12 +31,23 @@
                 <input type="text" id="task-title"
                        placeholder="Example: Math Homework" required>
 
+                
                 <label for="task-type">Task Type:</label>
-                <select id="task-type">
-                    <option value="Homework">Homework</option>
-                    <option value="Exam">Exam</option>
-                    <option value="Project">Project</option>
+                <input
+                    type="text"
+                    id="task-type"
+                    placeholder="e.g. Homework, Exam, Personal, LSAT Prep"
+                    maxlength="50"
+                    required
+                >
+                
+                <label for="task-priority">Priority:</label>
+                <select id="task-priority">
+                    <option value="Low">Low Priority</option>
+                    <option value="Medium" selected>Medium Priority</option>
+                    <option value="High">High Priority</option>
                 </select>
+
 
                 <label for="task-date">Due Date:</label>
                 <input type="date" id="task-date" required>
@@ -44,6 +55,36 @@
                 <button type="submit">+ Add Task</button>
             </form>
         </section>
+    
+        <!-- StudyPet Task Progress -->
+        <section class="study-progress-card">
+            <h2>Study Progress</h2>
+
+            <div class="study-progress-info">
+                <p id="progress-count">0 of 0 tasks completed</p>
+                <span id="progress-percent">0%</span>
+            </div>
+
+            <div
+                class="study-progress-track"
+                role="progressbar"
+                aria-label="Tasks completed"
+                aria-valuemin="0"
+                aria-valuemax="100"
+                aria-valuenow="0"
+                id="study-progress-track"
+            >
+                <div
+                    class="study-progress-fill"
+                    id="study-progress-fill"
+                ></div>
+            </div>
+
+            <p id="progress-message">
+                Add a task to start tracking your progress.
+            </p>
+        </section>
+
 
         <section>
             <h2>Upcoming Assignments</h2>
@@ -75,7 +116,93 @@
             );
         }
 
-        function displayTasks() {
+        function updateProgress() {
+            const total = tasks.length;
+
+            const completed = tasks.filter(function(task) {
+                return task.completed;
+            }).length;
+
+            const percent = total === 0
+                ? 0
+                : Math.round((completed / total) * 100);
+
+            document.getElementById("progress-count").textContent =
+                completed + " of " + total + " tasks completed";
+
+            document.getElementById("progress-percent").textContent =
+                percent + "%";
+
+            document.getElementById("study-progress-fill").style.width =
+                percent + "%";
+
+            document.getElementById("study-progress-track")
+                .setAttribute("aria-valuenow", percent);
+
+            const message = document.getElementById("progress-message");
+
+            if (percent < 100) {
+                lastCelebrated = false;
+            }
+            if (total === 0) {
+                 message.textContent =
+                     "Add a task to start tracking your progress.";
+            } else if (percent === 100) {
+                message.textContent =
+                    "All tasks completed. Excellent work!";
+            } else if (percent >= 50) {
+                message.textContent =
+                    "You're making great progress. Keep going.";
+             } else {
+                message.textContent =
+                    "Every completed task moves you forward.";
+            }
+        }
+
+        let lastCelebrated = false;
+
+        
+        function showCelebration() {
+            const colors = [
+                "#22D3EE", // Cyan
+                "#8B5CF6", // Purple
+                "#38BDF8", // Blue
+                "#F472B6", // Pink
+                "#A3E635"  // Lime
+            ];
+
+            const shapes = ["circle", "square", "diamond"];
+
+            for (let i = 0; i < 60; i++) {
+                const particle = document.createElement("span");
+
+                const shape = shapes[
+                    Math.floor(Math.random() * shapes.length)
+                ];
+
+                particle.className =
+                    "tech-particle " + shape;
+
+                particle.style.backgroundColor =
+                    colors[Math.floor(Math.random() * colors.length)];
+
+                particle.style.left = Math.random() * 100 + "vw";
+                particle.style.animationDelay =
+                    Math.random() * 0.7 + "s";
+
+                particle.style.animationDuration =
+                    (2 + Math.random() * 2) + "s";
+
+                document.body.appendChild(particle);
+
+                setTimeout(function() {
+                    particle.remove();
+                }, 5000);
+            }
+        }
+
+            function displayTasks() {
+            updateProgress();
             taskList.innerHTML = "";
 
             if (tasks.length === 0) {
@@ -94,14 +221,45 @@
                 const taskCard = document.createElement("div");
                 taskCard.className = "task-item";
 
-                const details = document.createElement("p");
-                details.textContent =
-                    task.title + " | " + task.type +
-                    " | Due: " + task.date;
+                
+            const priority = task.priority || "Medium";
 
-                if (task.completed) {
-                    details.style.textDecoration = "line-through";
-                }
+            // Give each task a pastel priority color
+            taskCard.classList.add(
+                "priority-" + priority.toLowerCase()
+            );
+
+           // Task title
+            const details = document.createElement("div");
+            details.className = "task-details";
+
+            const taskTitle = document.createElement("h3");
+            taskTitle.textContent = task.title;
+
+            // Task type and due date
+            const taskInfo = document.createElement("p");
+            taskInfo.className = "task-info";
+            taskInfo.textContent =
+                "📚 " + task.type + "  •  📅 Due: " + task.date;
+
+            // Priority badge
+            const priorityBadge = document.createElement("span");
+            priorityBadge.className =
+                "priority-badge priority-" + priority.toLowerCase();
+
+            priorityBadge.textContent =
+                 priority === "High" ? "High Priority" :
+                priority === "Low" ? "Low Priority" :
+                "Medium Priority";
+
+            details.appendChild(taskTitle);
+            details.appendChild(taskInfo);
+            details.appendChild(priorityBadge);
+
+            if (task.completed) {
+                taskCard.classList.add("task-completed");
+                taskTitle.style.textDecoration = "line-through";
+            }
 
                 const completeButton =
                     document.createElement("button");
@@ -111,8 +269,33 @@
 
                 completeButton.addEventListener("click", function() {
                     task.completed = true;
+
+                // Award 25 XP for completing a task
+                const currentXP = Number(
+                    sessionStorage.getItem("studyPetTotalXP") || 0
+                );
+
+                sessionStorage.setItem(
+                    "studyPetTotalXP",
+                    currentXP + 25
+                );
+
+                // Award 10 coins for completing a task
+                const currentCoins = Number(
+                    sessionStorage.getItem("studyPetCoins") || 0
+                );
+
+                sessionStorage.setItem(
+                    "studyPetCoins",
+                    currentCoins + 10
+                );
+
                     saveTasks();
                     displayTasks();
+
+                    if (tasks.length > 0 && tasks.every(t => t.completed)) {
+                        showCelebration();
+                    }
                 });
 
                 const editButton =
@@ -159,21 +342,26 @@
                 .getElementById("task-type").value;
             const date = document
                 .getElementById("task-date").value;
+            const priority = document
+                .getElementById("task-priority").value;
 
             if (!title || !date) return;
 
+            
             tasks.push({
                 title: title,
                 type: type,
                 date: date,
+                priority: priority,
                 completed: false
-            });
+             });
+
 
             saveTasks();
             displayTasks();
             taskForm.reset();
         });
-
+        
         displayTasks();
     </script>
 
