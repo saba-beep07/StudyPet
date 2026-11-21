@@ -28,7 +28,14 @@
             <p>Keep studying and help your pet grow!</p>
 
             <div class="dashboard-pet">
-                <div id="pet-emoji">🐱</div>
+            <div class="pet-display">
+                <img
+                    id="pet-image"
+                    src="images/cat-baby.png"
+                    alt="Your virtual study pet"
+                >
+                <div class="pet-glow"></div>
+            </div>
                 <h3 id="pet-name">Mochi</h3>
                 <p id="pet-type">Your Study Buddy</p>
             </div>
@@ -42,6 +49,9 @@
                 <div class="stat-box">
                     <h3>XP</h3>
                     <p id="pet-xp">0 / 100</p>
+                    <div class="xp-progress-track">
+                        <div id="xp-progress-fill"></div>
+                    </div>
                 </div>
 
                 <div class="stat-box">
@@ -84,22 +94,59 @@
         const petType = sessionStorage.getItem("petType");
         const petName = sessionStorage.getItem("petName");
 
-        const petEmojis = {
-            Cat: "🐱",
-            Dog: "🐶",
-            Rabbit: "🐰"
-        };
+        
+    if (petType && petName) {
+        document.getElementById("pet-name").textContent = petName;
+        document.getElementById("pet-type").textContent = petType;
+    }
 
-        if (petType && petName) {
-            document.getElementById("pet-emoji").textContent =
-                petEmojis[petType] || "🐱";
+    function updatePetAppearance(level) {
+        const type = ["Cat", "Dog", "Rabbit"].includes(petType)
+            ? petType.toLowerCase()
+            : "cat";
 
-            document.getElementById("pet-name").textContent =
-                petName;
+        let stage = "baby";
 
-            document.getElementById("pet-type").textContent =
-                petType;
+        if (level >= 10) {
+            stage = "evolved";
+        } else if (level >= 5) {
+            stage = "young";
         }
+
+        const petImage = document.getElementById("pet-image");
+
+        petImage.src = "images/" + type + "-" + stage + ".png";
+        petImage.alt = stage + " " + type + " virtual pet";
+    }
+
+        const coins = Number(
+            sessionStorage.getItem("studyPetCoins") || 0
+        );
+
+        document.getElementById("pet-coins").textContent =
+            coins;
+
+        const totalXP = Number(
+            sessionStorage.getItem("studyPetTotalXP") || 0
+        );
+
+        const currentLevel = Math.floor(totalXP / 100) + 1;
+        const currentXP = totalXP % 100;
+
+        // Update dashboard statistics
+        document.getElementById("pet-level").textContent =
+            currentLevel;
+
+        document.getElementById("pet-xp").textContent =
+            currentXP + " / 100";
+
+        document.getElementById("xp-progress-fill").style.width =
+            currentXP + "%";
+
+        // Update pet evolution
+        updatePetAppearance(currentLevel);
+
+
 
         // Example stats until the database is implemented
         // Task Manager and Study Timer will be connected later

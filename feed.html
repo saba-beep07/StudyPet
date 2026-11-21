@@ -27,11 +27,18 @@
             <p>Keep your study buddy happy and healthy!</p>
 
             <div class="feed-pet-display">
-                <div id="feed-pet-emoji">🐱</div>
+                <div class="pet-display">
+                    <img
+                        id="feed-pet-image"
+                        src="images/cat-baby.png"
+                        alt="Your study pet"
+                >
+                <div class="pet-glow"></div>
+            </div>
                 <h3 id="feed-pet-name">Mochi</h3>
 
                 <p>Happiness: <span id="happiness">50</span>%</p>
-                <p>Coins: 🪙 <span id="coins">0</span></p>
+                <p>Coins: <span id="coins">0</span></p>
             </div>
         </section>
 
@@ -80,61 +87,86 @@
     </footer>
 
     <script>
-        const petType = sessionStorage.getItem("petType");
-        const petName = sessionStorage.getItem("petName");
+    const petType = sessionStorage.getItem("petType") || "Cat";
+    const petName = sessionStorage.getItem("petName") || "Mochi";
 
-        const petEmojis = {
-            Cat: "🐱",
-            Dog: "🐶",
-            Rabbit: "🐰"
-        };
+    document.getElementById("feed-pet-name").textContent = petName;
 
-        if (petType && petName) {
-            document.getElementById("feed-pet-emoji")
-                .textContent = petEmojis[petType] || "🐱";
+    // Load the same coins used by the Task Manager
+    let coins = Number(
+        sessionStorage.getItem("studyPetCoins") || 0
+    );
 
-            document.getElementById("feed-pet-name")
-                .textContent = petName;
-        }
+    // Load saved happiness, defaulting to 50%
+    let happiness = Number(
+        sessionStorage.getItem("studyPetHappiness") ?? 50
+    );
 
-        // Temporary demonstration values
-        let coins = 0;
-        let happiness = 50;
+    // Load XP to determine the pet's evolution stage
+    const totalXP = Number(
+        sessionStorage.getItem("studyPetTotalXP") || 0
+    );
 
-        function updatePetDisplay() {
-            document.getElementById("coins").textContent = coins;
-            document.getElementById("happiness").textContent =
-                happiness;
-        }
+    const level = Math.floor(totalXP / 100) + 1;
 
-        function feedPet(cost, happinessIncrease) {
-            const message =
-                document.getElementById("feed-message");
+    let stage = "baby";
 
-            if (coins < cost) {
-                message.textContent =
-                    "Not enough coins! Complete tasks to earn more.";
-                return;
-            }
+    if (level >= 10) {
+        stage = "evolved";
+    } else if (level >= 5) {
+        stage = "young";
+    }
 
-            if (happiness >= 100) {
-                message.textContent =
-                    "Your pet is already completely happy!";
-                return;
-            }
+    const type = ["Cat", "Dog", "Rabbit"].includes(petType)
+        ? petType.toLowerCase()
+        : "cat";
 
-            coins -= cost;
-            happiness = Math.min(
-                100, happiness + happinessIncrease
-            );
+    document.getElementById("feed-pet-image").src =
+        "images/" + type + "-" + stage + ".png";
 
-            updatePetDisplay();
+    // Update the displayed stats
+    function updatePetDisplay() {
+        document.getElementById("coins").textContent = coins;
+        document.getElementById("happiness").textContent =
+            happiness;
+    }
 
+    // Spend coins and feed the pet
+    function feedPet(cost, happinessIncrease) {
+        const message = document.getElementById("feed-message");
+
+        if (coins < cost) {
             message.textContent =
-                "Yum! Your pet is happier now!";
+                "Not enough coins! Complete tasks to earn more.";
+        return;
         }
+
+        if (happiness >= 100) {
+            message.textContent =
+                "Your pet is already completely happy!";
+            return;
+        }
+
+        coins -= cost;
+
+        happiness = Math.min(
+            100,
+            happiness + happinessIncrease
+        );
+
+        // Save updated stats
+        sessionStorage.setItem("studyPetCoins", coins);
+        sessionStorage.setItem("studyPetHappiness", happiness);
 
         updatePetDisplay();
+        playFeedingAnimation();
+
+        message.textContent =
+            petName + " enjoyed the food! Happiness increased.";
+    }
+
+    updatePetDisplay();
+
     </script>
 
 </body>
