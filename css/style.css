@@ -238,3 +238,109 @@ main section.study-progress-card{max-width:850px;margin:26px auto;padding:30px;b
         animation: none;
     }
 }
+/* Adoption page pet graphics */
+.adoption-pet-image {
+    width: 140px;
+    height: 140px;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto 10px;
+    transition: transform 0.3s ease;
+}
+
+.pet-card:hover .adoption-pet-image {
+    transform: scale(1.08);
+}
+
+.pet-card.selected .adoption-pet-image {
+    filter: drop-shadow(0 0 12px #ff1744);
+}
+
+.pet-options {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+}
+
+@media (max-width: 600px) {
+    .adoption-pet-image {
+        width: 100px;
+        height: 100px;
+    }
+
+    .pet-options {
+        gap: 10px;
+    }
+}
+/* Responsive progress statistics layout */
+.progress-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+}
+
+@media (max-width: 900px) {
+    .progress-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 480px) {
+    .progress-stats {
+        grid-template-columns: 1fr;
+    }
+}
+/* Study timer duration settings */
+.timer-settings {
+    margin: 20px auto;
+    text-align: center;
+}
+
+.timer-settings label {
+    display: block;
+    margin-bottom: 10px;
+    font-weight: bold;
+}
+
+#session-duration {
+    width: 120px;
+    padding: 10px;
+    background-color: #1a1a1a;
+    color: white;
+    border: 2px solid #ff1744;
+    border-radius: 8px;
+    font-size: 18px;
+    text-align: center;
+}
+
+#session-duration:focus {
+    outline: none;
+    box-shadow: 0 0 10px #ff1744;
+}
+
+#reward-preview {
+    color: #ff1744;
+    font-weight: bold;
+    margin-top: 12px;
+}
+
+.timer-buttons button:disabled,
+#session-duration:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+@media (max-width: 600px) {
+    .timer-buttons {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+    }
+
+    .timer-container {
+        box-sizing: border-box;
+        max-width: 100%;
+    }
+}

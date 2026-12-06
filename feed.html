@@ -165,6 +165,23 @@
             petName + " enjoyed the food! Happiness increased.";
     }
 
+        // Animate the pet when it receives food
+    function playFeedingAnimation() {
+        const petImage = document.getElementById("feed-pet-image");
+
+        petImage.animate(
+            [
+                { transform: "scale(1)" },
+                { transform: "scale(1.15) translateY(-15px)" },
+                { transform: "scale(1)" }
+            ],
+            {
+                duration: 600,
+                easing: "ease-in-out"
+            }
+        );
+    }
+
     updatePetDisplay();
 
     </script>
