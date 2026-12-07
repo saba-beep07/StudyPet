@@ -38,13 +38,6 @@ Open [http://127.0.0.1:5001](http://127.0.0.1:5001) in your browser. Use this UR
 
 The generated session secret lasts for the current terminal session. Restarting with a new secret requires browser users to sign in again. Account data stays in MySQL.
 
-## Video demo
-
-1. **Sign up and adopt.** Create a demo account. Pick a pet, give it a name, and show the dashboard's starting level, XP, coins, and happiness.
-2. **Manage tasks.** Add an assignment, edit its details, and mark it complete. Show the completed state and the increase of 25 XP and 10 coins on the dashboard. Add and delete a second, unfinished task to demonstrate deletion while keeping the completed task for Progress.
-3. **Study and view progress.** Set the timer to one minute and start it. Start the timer before recording this segment or trim the countdown from your recording. When it finishes, show the reward message and the completed session, study time, and weekly chart on Progress. One minute earns 1 XP and 0 coins under the current rule.
-4. **Feed the pet.** Use 5 of the task coins to feed an Apple. Show the saved balance and the happiness increase.
-5. **Verify persistence.** Log out, then log back in to show the same pet, completed assignment, and updated stats. If you have time, sign in to a second demo account and show that it starts with its own data.
 
 ## Database behavior
 
