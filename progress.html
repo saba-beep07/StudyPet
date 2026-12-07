@@ -11,7 +11,7 @@
 
     <header>
         <h1>StudyPet</h1>
-        <nav>
+        <nav data-account>
             <a href="index.html">Home</a>
             <a href="dashboard.html">My Pet</a>
             <a href="tasks.html">Task Manager</a>
@@ -114,136 +114,8 @@
         <p>StudyPet - Make Studying Fun!</p>
     </footer>
 
-    <script>
-        // Read tasks from temporary browser storage
-        const tasks = JSON.parse(
-            sessionStorage.getItem("studyPetTasks") || "[]"
-        );
-
-        const completedCount = tasks.filter(function(task) {
-            return task.completed;
-        }).length;
-
-        document.getElementById("completed-tasks")
-            .textContent = completedCount;
-
-        // Load saved study statistics
-const completedSessions = Number(
-    sessionStorage.getItem("studyPetSessions") || 0
-);
-
-const studyMinutes = Number(
-    sessionStorage.getItem("studyPetStudyMinutes") || 0
-);
-
-const studyHours = studyMinutes / 60;
-
-// Display completed study sessions
-document.getElementById("completed-sessions")
-    .textContent = completedSessions;
-
-// Display total study hours
-document.getElementById("study-hours")
-    .textContent = studyHours.toFixed(2) + " Hours";
-
-// Load study session history
-const studyHistory = JSON.parse(
-    sessionStorage.getItem("studyPetStudyHistory") || "[]"
-);
-
-// Convert dates to local calendar days
-function getDateKey(date) {
-    return date.toDateString();
-}
-
-// Find unique study days
-const studyDays = new Set(
-    studyHistory.map(session =>
-        getDateKey(new Date(session.date))
-    )
-);
-
-// Calculate consecutive study days
-let streak = 0;
-let currentDate = new Date();
-
-// Allow yesterday's streak if the user has not studied today
-if (!studyDays.has(getDateKey(currentDate))) {
-    currentDate.setDate(currentDate.getDate() - 1);
-}
-
-while (studyDays.has(getDateKey(currentDate))) {
-    streak++;
-    currentDate.setDate(currentDate.getDate() - 1);
-}
-
-// Display study streak
-document.getElementById("study-streak")
-    .textContent = streak + (streak === 1 ? " Day" : " Days");
-    // Calculate the start of the current week (Monday)
-const weekStart = new Date();
-weekStart.setHours(0, 0, 0, 0);
-
-const dayOffset = (weekStart.getDay() + 6) % 7;
-weekStart.setDate(weekStart.getDate() - dayOffset);
-
-const weekEnd = new Date(weekStart);
-weekEnd.setDate(weekEnd.getDate() + 7);
-
-// Store study minutes for each day
-const weeklyMinutes = [0, 0, 0, 0, 0, 0, 0];
-
-// Calculate actual daily study activity
-studyHistory.forEach(session => {
-    const sessionDate = new Date(session.date);
-
-    if (sessionDate >= weekStart && sessionDate < weekEnd) {
-        const dayIndex = (sessionDate.getDay() + 6) % 7;
-        weeklyMinutes[dayIndex] += Number(session.minutes);
-    }
-});
-
-// Scale chart bars based on study minutes
-const maxMinutes = Math.max(...weeklyMinutes, 1);
-
-// Update each chart bar
-weeklyMinutes.forEach((minutes, index) => {
-    const bar = document.getElementById("day-" + index);
-    const height = (minutes / maxMinutes) * 100;
-
-    bar.style.height = Math.max(height, 2) + "%";
-
-    bar.title = minutes + " study minutes";
-
-    const dayLabel = bar.querySelector("span");
-    dayLabel.textContent += " (" + minutes + "m)";
-});
-// Load pet progress statistics
-const totalXP = Number(
-    sessionStorage.getItem("studyPetTotalXP") || 0
-);
-
-const availableCoins = Number(
-    sessionStorage.getItem("studyPetCoins") || 0
-);
-
-// Calculate pet level and remaining XP
-const petLevel = Math.floor(totalXP / 100) + 1;
-const remainingXP = 100 - (totalXP % 100);
-
-// Display pet progress statistics
-document.getElementById("total-xp")
-    .textContent = totalXP + " XP";
-
-document.getElementById("pet-level")
-    .textContent = petLevel;
-
-document.getElementById("available-coins")
-    .textContent = availableCoins;
-
-document.getElementById("next-level-xp")
-    .textContent = remainingXP + " XP";
-    </script>
+    <script src="js/studypet.js"></script>
+    <script src="js/progress.js"></script>
 
 </body>
 </html>

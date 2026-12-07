@@ -11,7 +11,7 @@
 
     <header>
         <h1>StudyPet</h1>
-        <nav>
+        <nav data-account>
             <a href="index.html">Home</a>
             <a href="dashboard.html">My Pet</a>
             <a href="tasks.html">Task Manager</a>
@@ -46,37 +46,7 @@
             <h2>Choose a Food</h2>
             <p>Spend coins to increase your pet's happiness!</p>
 
-            <div class="food-options">
-                <div class="food-card">
-                    <div class="food-emoji">🍎</div>
-                    <h3>Apple</h3>
-                    <p>Cost: 5 coins</p>
-                    <p>+10 Happiness</p>
-                    <button onclick="feedPet(5, 10)">
-                        Feed Apple
-                    </button>
-                </div>
-
-                <div class="food-card">
-                    <div class="food-emoji">🥕</div>
-                    <h3>Carrot</h3>
-                    <p>Cost: 10 coins</p>
-                    <p>+20 Happiness</p>
-                    <button onclick="feedPet(10, 20)">
-                        Feed Carrot
-                    </button>
-                </div>
-
-                <div class="food-card">
-                    <div class="food-emoji">🍰</div>
-                    <h3>Cake</h3>
-                    <p>Cost: 20 coins</p>
-                    <p>+40 Happiness</p>
-                    <button onclick="feedPet(20, 40)">
-                        Feed Cake
-                    </button>
-                </div>
-            </div>
+            <div class="food-options" id="food-options"></div>
 
             <p id="feed-message" role="status"></p>
         </section>
@@ -86,105 +56,8 @@
         <p>StudyPet - Make Studying Fun!</p>
     </footer>
 
-    <script>
-    const petType = sessionStorage.getItem("petType") || "Cat";
-    const petName = sessionStorage.getItem("petName") || "Mochi";
-
-    document.getElementById("feed-pet-name").textContent = petName;
-
-    // Load the same coins used by the Task Manager
-    let coins = Number(
-        sessionStorage.getItem("studyPetCoins") || 0
-    );
-
-    // Load saved happiness, defaulting to 50%
-    let happiness = Number(
-        sessionStorage.getItem("studyPetHappiness") ?? 50
-    );
-
-    // Load XP to determine the pet's evolution stage
-    const totalXP = Number(
-        sessionStorage.getItem("studyPetTotalXP") || 0
-    );
-
-    const level = Math.floor(totalXP / 100) + 1;
-
-    let stage = "baby";
-
-    if (level >= 10) {
-        stage = "evolved";
-    } else if (level >= 5) {
-        stage = "young";
-    }
-
-    const type = ["Cat", "Dog", "Rabbit"].includes(petType)
-        ? petType.toLowerCase()
-        : "cat";
-
-    document.getElementById("feed-pet-image").src =
-        "images/" + type + "-" + stage + ".png";
-
-    // Update the displayed stats
-    function updatePetDisplay() {
-        document.getElementById("coins").textContent = coins;
-        document.getElementById("happiness").textContent =
-            happiness;
-    }
-
-    // Spend coins and feed the pet
-    function feedPet(cost, happinessIncrease) {
-        const message = document.getElementById("feed-message");
-
-        if (coins < cost) {
-            message.textContent =
-                "Not enough coins! Complete tasks to earn more.";
-        return;
-        }
-
-        if (happiness >= 100) {
-            message.textContent =
-                "Your pet is already completely happy!";
-            return;
-        }
-
-        coins -= cost;
-
-        happiness = Math.min(
-            100,
-            happiness + happinessIncrease
-        );
-
-        // Save updated stats
-        sessionStorage.setItem("studyPetCoins", coins);
-        sessionStorage.setItem("studyPetHappiness", happiness);
-
-        updatePetDisplay();
-        playFeedingAnimation();
-
-        message.textContent =
-            petName + " enjoyed the food! Happiness increased.";
-    }
-
-        // Animate the pet when it receives food
-    function playFeedingAnimation() {
-        const petImage = document.getElementById("feed-pet-image");
-
-        petImage.animate(
-            [
-                { transform: "scale(1)" },
-                { transform: "scale(1.15) translateY(-15px)" },
-                { transform: "scale(1)" }
-            ],
-            {
-                duration: 600,
-                easing: "ease-in-out"
-            }
-        );
-    }
-
-    updatePetDisplay();
-
-    </script>
+    <script src="js/studypet.js"></script>
+    <script src="js/feed.js"></script>
 
 </body>
 </html>

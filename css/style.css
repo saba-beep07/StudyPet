@@ -344,3 +344,19 @@ main section.study-progress-card{max-width:850px;margin:26px auto;padding:30px;b
         max-width: 100%;
     }
 }
+nav[data-account] button {
+    padding: 8px 13px;
+    font-size: 14px;
+}
+
+#page-error {
+    border: 1px solid currentColor;
+    border-radius: 9px;
+    color: #ffb1c1;
+    margin-bottom: 16px;
+    padding: 10px 14px;
+}
+
+#cancel-edit[hidden] {
+    display: none;
+}

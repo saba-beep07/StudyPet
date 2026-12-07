@@ -12,7 +12,7 @@
     <header>
         <h1>StudyPet</h1>
 
-        <nav>
+        <nav data-account>
             <a href="index.html">Home</a>
             <a href="dashboard.html">My Pet</a>
             <a href="tasks.html">Tasks</a>
@@ -89,76 +89,8 @@
         <p>StudyPet - Make Studying Fun!</p>
     </footer>
 
-    <script>
-        // Get the adopted pet from the current browser session
-        const petType = sessionStorage.getItem("petType");
-        const petName = sessionStorage.getItem("petName");
-
-        
-    if (petType && petName) {
-        document.getElementById("pet-name").textContent = petName;
-        document.getElementById("pet-type").textContent = petType;
-    }
-
-    function updatePetAppearance(level) {
-        const type = ["Cat", "Dog", "Rabbit"].includes(petType)
-            ? petType.toLowerCase()
-            : "cat";
-
-        let stage = "baby";
-
-        if (level >= 10) {
-            stage = "evolved";
-        } else if (level >= 5) {
-            stage = "young";
-        }
-
-        const petImage = document.getElementById("pet-image");
-
-        petImage.src = "images/" + type + "-" + stage + ".png";
-        petImage.alt = stage + " " + type + " virtual pet";
-    }
-
-        const coins = Number(
-            sessionStorage.getItem("studyPetCoins") || 0
-        );
-
-        document.getElementById("pet-coins").textContent =
-            coins;
-
-        const totalXP = Number(
-            sessionStorage.getItem("studyPetTotalXP") || 0
-        );
-
-        const currentLevel = Math.floor(totalXP / 100) + 1;
-        const currentXP = totalXP % 100;
-
-        // Update dashboard statistics
-        document.getElementById("pet-level").textContent =
-            currentLevel;
-
-        document.getElementById("pet-xp").textContent =
-            currentXP + " / 100";
-
-        document.getElementById("xp-progress-fill").style.width =
-            currentXP + "%";
-// Load saved happiness from the Feed Pet page
-const happiness = Number(
-    sessionStorage.getItem("studyPetHappiness") ?? 50
-);
-
-document.getElementById("pet-happiness").textContent =
-    happiness + "%";
-
-
-        // Update pet evolution
-        updatePetAppearance(currentLevel);
-
-
-
-        // Example stats until the database is implemented
-        // Task Manager and Study Timer will be connected later
-    </script>
+    <script src="js/studypet.js"></script>
+    <script src="js/dashboard.js"></script>
 
 </body>
 </html>

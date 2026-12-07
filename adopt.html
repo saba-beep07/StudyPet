@@ -11,7 +11,7 @@
 
     <header>
         <h1>StudyPet</h1>
-        <nav>
+        <nav data-account>
             <a href="index.html">Home</a>
             <a href="login.html">Log In</a>
             <a href="signup.html">Sign Up</a>
@@ -66,53 +66,8 @@
         <p>StudyPet - Make Studying Fun!</p>
     </footer>
 
-    <script>
-        let selectedPet = "";
-
-        const petCards = document.querySelectorAll(".pet-card");
-
-        petCards.forEach(function(card) {
-            card.addEventListener("click", function() {
-                petCards.forEach(function(otherCard) {
-                    otherCard.classList.remove("selected");
-                });
-
-                card.classList.add("selected");
-                selectedPet = card.dataset.pet;
-            });
-        });
-
-        document.getElementById("adoption-form")
-            .addEventListener("submit", function(event) {
-                event.preventDefault();
-
-                const petName = document
-                    .getElementById("pet-name").value.trim();
-
-                const message = document
-                    .getElementById("adoption-message");
-
-                if (!selectedPet) {
-                    message.textContent =
-                        "Please choose a pet first!";
-                    return;
-                }
-
-                if (!petName) {
-                    message.textContent =
-                        "Please enter a name for your pet!";
-                    return;
-                }
-
-                message.textContent =
-                    "You adopted a " + selectedPet +
-                    " named " + petName + "!";
-
-                // Temporary demo storage until database phase
-                sessionStorage.setItem("petType", selectedPet);
-                sessionStorage.setItem("petName", petName);
-            });
-    </script>
+    <script src="js/studypet.js"></script>
+    <script src="js/adopt.js"></script>
 
 </body>
 </html>
