@@ -1,62 +1,46 @@
-# 🐾 StudyPet
+# StudyPet
 
-### Your Virtual Study Companion
+StudyPet is a virtual study companion. Students adopt a pet, manage assignments, and earn XP and coins by completing tasks and focus sessions. Food costs coins and increases the pet's happiness.
 
-StudyPet is a web-based productivity application designed to help students stay organized, manage assignments, and build better study habits through a virtual pet experience.
+## Run locally on your Mac
 
-Students can adopt a virtual pet, complete academic tasks, track study sessions, and work toward earning rewards to care for their pet.
+You need Python 3.10+ and a running MySQL server. MySQL Workbench is a client you can use to run the SQL files.
 
-## Features
+### 1. Prepare MySQL
 
-- **Homepage:** Introduction to StudyPet and its features.
-- **Sign Up / Log In:** User registration and login interfaces.
-- **Adopt a Pet:** Choose and name a virtual pet.
-- **Pet Dashboard:** View your pet and its statistics.
-- **Task Manager:** Add, edit, complete, and delete assignments.
-- **Study Timer:** Start, pause, and reset a 25-minute study timer.
-- **Feed Pet:** View food options and interact with the feeding interface.
-- **Progress Tracking:** View completed tasks, study statistics, and a sample productivity chart.
+1. In MySQL Workbench, connect to your local MySQL server. For a fresh database, open and run **studypet_detabase.sql**. The spelling is from the team's original repository. If your existing `StudyPet` database already has the original six tables, start with the next step.
+2. Open and run **studypet_integration.sql** to add task priority, active timer storage, and the food catalog. You can run this integration script again if needed. Keep the original database testing script for a separate test database or a disposable instance. Its sample accounts and intentional failure cases are for SQL testing.
+3. Use a MySQL account with access to the `StudyPet` database. To create a dedicated local account, run the following as your MySQL administrator and substitute your own password.
 
-## Technologies Used
+   ```sql
+   CREATE USER 'studypet'@'127.0.0.1' IDENTIFIED BY 'REPLACE_WITH_A_LOCAL_PASSWORD';
+   GRANT SELECT, INSERT, UPDATE, DELETE ON StudyPet.* TO 'studypet'@'127.0.0.1';
+   ```
 
-- HTML5
-- CSS3
-- JavaScript
-- Git and GitHub
+### 2. Start the website
 
-## Project Structure
+Open this folder in VS Code and open **Terminal → New Terminal**. In your Mac's default zsh shell, run:
 
-```text
-StudyPet/
-├── css/
-│   └── style.css
-├── index.html
-├── signup.html
-├── login.html
-├── adopt.html
-├── dashboard.html
-├── tasks.html
-├── timer.html
-├── feed.html
-├── progress.html
-└── README.md
+```zsh
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+export STUDYPET_DB_USER=studypet
+read -rs 'STUDYPET_DB_PASSWORD?MySQL password: '
+export STUDYPET_DB_PASSWORD
+export STUDYPET_SECRET="$(python -c 'import secrets; print(secrets.token_hex(32))')"
+python app.py
 ```
 
-## How to Run StudyPet
+If you use an existing MySQL user, set `STUDYPET_DB_USER` to that name. The default database host and port are `127.0.0.1:3306`. Set `STUDYPET_DB_HOST` or `STUDYPET_DB_PORT` if your local server uses a different address.
 
-1. Clone or download this repository.
-2. Open the StudyPet folder in Visual Studio Code.
-3. Open `index.html` in your web browser.
-4. Navigate between the webpages to explore the features.
+Open [http://127.0.0.1:5001](http://127.0.0.1:5001) in your browser. Use this URL so the pages can call the Python server. StudyPet's server is configured for a local demo. Keep the terminal running while you use it. Use a new demo email and a password with at least eight characters.
 
-## Current Development Status
+The generated session secret lasts for the current terminal session. Restarting with a new secret requires browser users to sign in again. Account data stays in MySQL.
 
-StudyPet is currently in its frontend development phase. The webpages and several JavaScript interactions have been implemented.
 
-Database integration, real user authentication, and persistent pet statistics are planned for future development.
+## Database behavior
 
-## Team Collaboration
+The browser sends requests to the Flask server, which validates inputs and uses the signed-in user's ID for account-specific queries. MySQL stores accounts and password hashes, tasks, pets, study sessions, and feeding history. Task completion, timer completion, and feeding each save the related records in a database transaction. Completed tasks and finished timers award rewards once. A study session that reaches zero while the page is closed is finalized when the user reopens the Study Timer.
 
-This repository is used by our project group to collaborate on StudyPet.
-
-Team members should create their own branches for new features, commit their changes, and submit pull requests for review before merging into the main branch.
+The previous frontend used browser session storage. Create a new account to demo the MySQL-backed version. The SQL file from the team and the existing testing report are included for reference.

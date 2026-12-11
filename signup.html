@@ -24,7 +24,7 @@
             <h2>Create Your Account</h2>
             <p>Join StudyPet and meet your new study buddy!</p>
 
-            <form id="signup-form">
+            <form id="signup-form" method="post">
                 <p>
                     <label for="name">Full Name:</label>
                     <input type="text" id="name" name="name" required>
@@ -55,13 +55,8 @@
         <p>StudyPet - Make Studying Fun!</p>
     </footer>
 
-    <script>
-        document.getElementById("signup-form")
-            .addEventListener("submit", function(event) {
-                event.preventDefault();
-                alert("Account creation will be available soon!");
-            });
-    </script>
+    <script src="js/studypet.js"></script>
+    <script src="js/account.js"></script>
 
 </body>
 </html>
